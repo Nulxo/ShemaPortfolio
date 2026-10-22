@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,37 +7,87 @@
     <link rel="stlesheet" href="styles.css"/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu" />
 </head>
-<body>
 
-    <nav class="main-nav">
-        <div class="nav-logo-wrapper">
-                <a href="index.html" class="nav-logo">
-                <img src="/nav/portologo.webp" alt="Shema Ndikumana Logo">
-                </a>
-            <span class="page-title" id="pageTitle"> ❘ Photos</span>
+<nav class="main-nav">
+    <div class="nav-logo-wrapper">
+        <a href="index.html">
+            <img src="nav/portologo.webp" alt="Logo">
+        </a>
+        <div class="page-title" id="pageTitle"></div> 
+    </div>
+
+
+    <div class="nav-menu-area">
+        <!-- Toggle button -->
+        <div class="nav-btn">
+            <a class="nav-btn-inner" href="#">
+                <span class="nav-btn-content">
+                    <img src="nav/menu.svg" alt="">
+                </span>
+            </a>
         </div>
-        
-        <button class="nav-btn" aria-label="Toggle navigation">
-            <img src="nav/menu.svg" alt="Menu Icon">
-        </button>
 
+        <!-- The menu that shrinks/grows -->
         <div class="nav-menu">
-            <div class="nav-contact">
-                <a href="https://www.linkedin.com/in/shemandikumana/">
-                <img src="nav/linkedin.svg" alt="Linked Icon">
-                </a>
-                <a
-                <img src="nav/mail.svg" alt="Mail Icon">
+            <div class="nav-menu-inner">
+
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html">
+                            <span class="nav-item-icon"><i></i></span>
+                            <span class="nav-item-text">Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="photos.html">
+                            <span class="nav-item-icon"><i></i></span>
+                            <span class="nav-item-text">Photos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="videos.html">
+                            <span class="nav-item-icon"><i></i></span>
+                            <span class="nav-item-text">Videos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="graphics.html">
+                            <span class="nav-item-icon"><i></i></span>
+                            <span class="nav-item-text">Graphics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html">
+                            <span class="nav-item-icon"><i></i></span>
+                            <span class="nav-item-text">About</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-social">
+                    <ul class="nav-social-list">
+                        <li class="nav-social-item">
+                            <a href="#">
+                                <span class="nav-item-text">
+                                    <img src="nav/at.svg" style="width: 18px; height: 18px;" alt="">
+                                    Gmail
+                                </span>
+                            </a>
+                        </li>
+                        
+                        <li class="nav-social-item">
+                            <a href="https://www.linkedin.com/in/shemandikumana/" target="_blank">
+                                <span class="nav-item-text">
+                                    <img src="nav/linkedin-outline.svg" style="width: 15px; height: 15px;" alt="">
+                                    LinkedIn
+                                </span></a>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
-            <ul class="nav-links">
-                <li><a href="photos.html">Photos</a></li>
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="graphics.html">Graphics</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
         </div>
-    </nav>
-    <script src="navbar.js"></script>
-    
-</body>
-</html>
+    </div>
+</nav>
+
+<script src="navbar.js"></script>

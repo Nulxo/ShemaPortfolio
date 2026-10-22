@@ -26,16 +26,17 @@
         <p style="align-self: flex-start;">Hello, I'm</p>
         <h1>Shema Ndikumana.</h1>
          <p style="align-self: flex-end;">A Multimedia Designer bridging functionality and aesthetic.</p>
-         <button class="header-btn"><a href="#home-section">Explore!</a></button>
+         <a href="#home-section" style="align-self: flex-end;"><button class="header-btn">Explore</button></a>
          </div>
     </header>
     <section id="home-section">
     <div class="about-home">
         <p>
-            Award-winning multimedia designer specializing in visual storytelling across photography, video, and graphic design. I create cohesive, purpose-driven visual systems for brands and community initiatives—from city campaigns to public art installations. Proficient in Adobe Creative Suite and Figma. <br> Let’s tell your story with <b>clarity and impact.</b>
+          Award-winning Multimedia Designer crafting visual stories through photography, video, and graphic design. I'm drawn to human stories and the beauty in ordinary moments, creating cohesive visual systems for brands and community initiatives, including city campaigns, local businesses, and educational institutes. Proficient in Adobe Creative Suite and Figma. <br>Let's tell your story with <b>clarity and impact. </b>
         </p>
 
-        <button class="header-btn"><a href="about.html">Read More</a></button>
+        <a href="about.html">
+            <button class="header-btn">Read More</button></a>
     </div>
     <div id="pages">
         <div class="home-page-title" data-bg="photos/Page-Title-2.webp">
@@ -154,6 +155,7 @@
 
     })();
 
+
     document.addEventListener('DOMContentLoaded', function() {
     const titles = document.querySelectorAll('.home-page-title');
     
@@ -176,5 +178,80 @@
     });
 });
     </script>
-    </body>
+
+<script>
+    // --- Typewriter triggered by button click OR viewport entry ---
+    function typewriterPreserve(el, stagger = 15) {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        let index = 0;
+        textNodes.forEach(node => {
+            const frag = document.createDocumentFragment();
+            [...node.textContent].forEach(char => {
+                if (char === ' ') {
+                    frag.appendChild(document.createTextNode(' '));
+                } else {
+                    const span = document.createElement('span');
+                    span.className = 'typewriter-char';
+                    span.setAttribute('aria-hidden', 'true');
+                    span.textContent = char;
+                    span.style.animationDelay = `${index * stagger}ms`;
+                    frag.appendChild(span);
+                }
+                index++;
+            });
+            node.parentNode.replaceChild(frag, node);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const aboutP = document.querySelector('.about-home p');
+        const anchor = document.querySelector('#home-header .header-btn a');
+
+        if (!aboutP) return;
+
+        // Hide until a trigger fires, but keep layout space
+        aboutP.style.visibility = 'hidden';
+
+        let fired = false;
+
+        function runTypewriter() {
+            if (fired) return;   // safety: never run twice
+            fired = true;
+            aboutP.style.visibility = 'visible';
+            typewriterPreserve(aboutP, 15);
+
+            // Clean up the other trigger
+            if (anchor) anchor.removeEventListener('click', onClickTrigger);
+            if (observer) observer.disconnect();
+        }
+
+        function onClickTrigger() {
+            // Small delay so the scroll starts before the text appears
+            setTimeout(runTypewriter, 400);
+        }
+
+        // Trigger 1: header button click
+        if (anchor) {
+            anchor.addEventListener('click', onClickTrigger);
+        }
+
+        // Trigger 2: about-home enters viewport
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    runTypewriter();
+                }
+            });
+        }, {
+            threshold: 0.3   // fire when 30% of the section is visible
+        });
+
+        const section = document.querySelector('#home-section');
+        if (section) observer.observe(section);
+    });
+</script>
+</body>
 </html>
