@@ -676,6 +676,14 @@ p {
     border-color: var(--dark-beige);
     opacity: 1;
     overflow: hidden;
+
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.home-page-title * {
+    pointer-events: none;
 }
 
 .home-page-title .bg-overlay {

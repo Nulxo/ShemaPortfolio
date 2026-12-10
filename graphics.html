@@ -223,10 +223,10 @@
                 </div>
                 <div class="lightbox-info">
                     <h2 id="lb-title">Image Title</h2>
-                    <p id="lb-type">Type</p>
                     <p id="lb-role">Role</p>
+                    <p id="lb-type">Type</p>
                     <div id="lb-description">
-                        <h3>Process &amp; Description</h3>
+                        <h3>Description &amp; Process</h3>
                         <p id="lb-process">Process information goes here...</p>
                     </div>
                     <div class="slide-dots"></div>
@@ -310,15 +310,15 @@
             role: "In-house Designer",
             images: [
                 {
-                    src: "graphics/fresh-green1.webp",
-                    description:"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nProcess: Lorem ipsum dolor sit amet,"
+                    src: "graphics/ubconnects.webp",
+                    description:"Designed templates for UBalt Connects' brand guidelines –- a peer mentorship program marketed to students.\n\nProcess: Layout built in Adobe Indesign, vectors created in Adobe Illustrator. Multiple revisions to insure brand adherence. I strove to create engaging page compositions that could be used as layout guides for whomever uses the brand book."
                 },
                 {
-                    src: "graphics/fresh-green1.webp",
-                    description:"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nProcess: Lorem ipsum dolor sit amet,"
+                    src: "graphics/das-app.webp",
+                    description:"A digital launch of the Disability and Access Services new internal app, designed by their student workers.\n\nProcess: Original photography to showcase the process behind building the application [Shot on an iPhone 7]. Photo manipulation executed in Lightroom Classic. Vectors and layout composition done in Adobe Illustrator."
                 },
                 {
-                    src: "graphics/fresh-green1.webp",
+                    src: "graphics/dyk-porto.webp",
                     description:"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nProcess: Lorem ipsum dolor sit amet,"
                 }
             ]
@@ -355,8 +355,8 @@
         
         if (currentMetadata) {
             lbTitle.textContent = currentMetadata.title || 'Untitled';
-            lbType.textContent = currentMetadata.location || '';
-            lbRole.textContent = currentMetadata.type || '';
+            lbType.textContent = currentMetadata.type || '';
+            lbRole.textContent = currentMetadata.role || '';
             
             if (imageData.description) {
                 lbProcess.textContent = imageData.description;
