@@ -2488,6 +2488,14 @@ hr.rounded {
     align-items: center;
 }
 
+.proj-wrapper .project {
+    cursor: zoom-in;
+    transition: opacity 0.2s ease;
+}
+.proj-wrapper .project:hover {
+    opacity: 0.9;
+}
+
 .proj-info{
     width: auto;
     padding: 40px 0;
